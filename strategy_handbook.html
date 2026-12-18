@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>13-ETF Theme RS 動能輪動策略（方案 C-Lite V2.4）完整手冊</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --code-bg: #f1f5f9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.72;
+    font-size: 15px;
+  }
+  .layout {
+    display: flex;
+    max-width: 1240px;
+    margin: 0 auto;
+    gap: 28px;
+    padding: 24px 20px 64px;
+  }
+  .sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 20px;
+    align-self: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .sidebar-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .sidebar a {
+    display: block;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .print-btn {
+    width: 100%;
+    margin-top: 14px;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .print-btn:hover { background: #1d4ed8; }
+  .content {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 36px 42px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  }
+  h1 { font-size: 26px; margin: 0 0 6px; color: #0f172a; line-height: 1.3; }
+  h2 { font-size: 20px; margin: 32px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--border); color: #0f172a; }
+  h3 { font-size: 16.5px; margin: 22px 0 10px; color: #1e293b; }
+  p { margin: 10px 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 26px 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.88em;
+    color: #0f172a;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 14px 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13px;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+  ul, ol { padding-left: 22px; margin: 10px 0; }
+  li { margin: 5px 0; }
+  .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 8px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { background: #f1f5f9; text-align: left; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fafcff; }
+  .alert {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .alert-title { font-weight: 700; margin-bottom: 4px; color: var(--accent); }
+  .alert-tip { border-left-color: #16a34a; background: #f0fdf4; }
+  .alert-tip .alert-title { color: #15803d; }
+  .alert-important { border-left-color: #7c3aed; background: #f5f3ff; }
+  .alert-important .alert-title { color: #6d28d9; }
+  .alert-warning { border-left-color: #d97706; background: #fffbeb; }
+  .alert-warning .alert-title { color: #b45309; }
+  .math-block {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 15.5px;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .math-inline {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-style: italic;
+    padding: 0 2px;
+  }
+  .flow-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 16px 0;
+  }
+  .flow-title { font-weight: 700; font-size: 14px; color: var(--accent); margin-bottom: 12px; }
+  .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .flow-step {
+    display: flex;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 12px;
+  }
+  .step-num {
+    width: 24px; height: 24px; flex-shrink: 0;
+    border-radius: 50%; background: var(--accent); color: #fff;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .flow-step p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+  @media (max-width: 900px) {
+    .layout { flex-direction: column; padding: 12px; }
+    .sidebar { position: static; width: 100%; }
+    .content { padding: 22px 18px; }
+  }
+  @media print {
+    body { background: #fff; font-size: 12.5px; }
+    .sidebar { display: none !important; }
+    .layout { max-width: 100%; padding: 0; }
+    .content { border: none; box-shadow: none; padding: 0; }
+    .table-wrap { overflow: visible; }
+    h2 { page-break-after: avoid; }
+    .flow-card, .alert, .math-block { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">手冊目錄</div>
+    <a href="#機構級量化架構多維度穩健性實證與雲端自動化執行白皮書">機構級量化架構、多維度穩健性實證與雲端自動化執行白皮書</a><a href="#一系統總覽與端到端自動化架構">一、系統總覽與端到端自動化架構</a><a href="#二策略設計哲學與六大核心機制">二、策略設計哲學與六大核心機制</a><a href="#三六階段量化決策管線由原始行情到目標配置">三、六階段量化決策管線（由原始行情到目標配置）</a><a href="#四歷史實證與策略演進對比20172026">四、歷史實證與策略演進對比（2017–2026）</a><a href="#五防過擬合審計與實盤合理預期">五、防過擬合審計與實盤合理預期</a><a href="#六實盤執行紀律與風控鐵律">六、實盤執行紀律與風控鐵律</a><a href="#七自動化對帳容錯與紅線監控體系">七、自動化對帳、容錯與紅線監控體系</a>
+    <button class="print-btn" onclick="window.print()">列印 / 另存為 PDF</button>
+  </aside>
+  <main class="content">
+    <h1 id="13-etf-theme-rs-跨資產動能輪動策略方案-c-lite">13-ETF Theme RS 跨資產動能輪動策略（方案 C-Lite）</h1><h2 id="機構級量化架構多維度穩健性實證與雲端自動化執行白皮書">機構級量化架構、多維度穩健性實證與雲端自動化執行白皮書</h2><p><strong>策略版本</strong>：v.5.06 Institutional Overview（Public Share Edition）<br/><strong>策略定位</strong>：跨資產主題相對強弱（Theme RS）＋ 橫截面多週期動能輪動 ＋ 自適應波動率風控<br/><strong>雲端架構</strong>：全自動無伺服器排程 ＋ 券商只讀對帳（Unit-NAV / TWR）＋ 雙源行情容錯 ＋ 自動化風險監控<br/><strong>更新日期</strong>：2026-12-09</p><div class="alert alert-important"><div class="alert-title">重點</div><div>本白皮書為 <strong>方案 C-Lite</strong> 之公開分享版本，涵蓋策略設計哲學、六階段量化決策管線、2017–2026 年跨週期實證數據、六維度防過擬合審計及實盤紀律框架。核心計分權重、動能週期參數、風控乘數與執行門檻已作商業保密去敏處理。</div></div><hr/><h2 id="目錄">目錄</h2><ol><li><a href="#一系統總覽與端到端自動化架構">系統總覽與端到端自動化架構</a></li><li><a href="#二策略設計哲學與六大核心機制">策略設計哲學與六大核心機制</a></li><li><a href="#三六階段量化決策管線由原始行情到目標配置">六階段量化決策管線（由原始行情到目標配置）</a></li><li><a href="#四歷史實證與策略演進對比20172026">歷史實證與策略演進對比（2017–2026）</a></li><li><a href="#五防過擬合審計與實盤合理預期">防過擬合審計與實盤合理預期</a></li><li><a href="#六實盤執行紀律與風控鐵律">實盤執行紀律與風控鐵律</a></li><li><a href="#七自動化對帳容錯與紅線監控體系">自動化對帳、容錯與紅線監控體系</a></li></ol><hr/><h2 id="一系統總覽與端到端自動化架構">一、系統總覽與端到端自動化架構</h2><p>本系統採用 <strong>「雲端自動計數、對帳與體檢 ＋ 美股開盤標準化執行」</strong> 架構，實現 <strong>$0 伺服器成本、免 24 小時開機、無 2FA 斷線風險、全自動單位淨值（TWR）出入金校準、以及月度策略健康度自動紅線審計</strong>。</p><h3 id="11-每日雲端自動化運作流程">1.1 每日雲端自動化運作流程</h3>
+<div class="flow-card">
+  <div class="flow-title">每日雲端自動化運作時間線（香港時間 HKT）</div>
+  <div class="flow-steps">
+    <div class="flow-step"><span class="step-num">1</span><div><strong>05:30 HKT 排程啟動</strong><p>GitHub Actions 讀取 Telegram 待處理指令（<code>/+金額</code>、<code>/-金額</code>、<code>/run</code>、<code>/review</code>）。</p></div></div>
+    <div class="flow-step"><span class="step-num">2</span><div><strong>IBKR Flex v3 只讀同步</strong><p>同步最新 USD 現金、13 檔持倉、買入均價及出入金／自動換匯紀錄（失敗自動重試 3 次或本地備援）。</p></div></div>
+    <div class="flow-step"><span class="step-num">3</span><div><strong>yfinance + Stooq 雙源行情</strong><p>下載 13 檔 ETF + SPY 復權價與成交量，若個別標的滯後自動以 Stooq 補齊。</p></div></div>
+    <div class="flow-step"><span class="step-num">4</span><div><strong>策略計分與體檢</strong><p>執行單位淨值（TWR）校準、C-Lite V2.2 排名與動態波動率止損判定（每月首交易日加跑 8.3 紅線體檢）。</p></div></div>
+    <div class="flow-step"><span class="step-num">5</span><div><strong>Telegram 分流推送</strong><p>私聊發送完整 5 段個人實盤報表／月報；群組同步推送去敏版策略訊號／月報（隱藏個人金額與股數）。</p></div></div>
+    <div class="flow-step"><span class="step-num">6</span><div><strong>20:00 HKT 巡檢 &amp; 美股開盤執行</strong><p>20:00 輕量巡檢補跑指令；如顯示執行調倉，於美股開盤（21:30/22:30 HKT）嚴格先賣後買。</p></div></div>
+  </div>
+</div>
+<h3 id="12-核心模組職責分層">1.2 核心模組職責分層</h3><div class="table-wrap"><table><thead><tr><th>系統層級</th><th>核心職責</th></tr></thead><tbody><tr><td><strong>量化訊號核心層</strong></td><td>Theme RS 狀態機、跨資產橫截面百分位評分、絕對動能濾網、鎖倉與自適應波動率止損、不疊乘風控削頂與偏離門檻判定。</td></tr><tr><td><strong>雙源行情與容錯層</strong></td><td>主行情源自動拉取復權價與成交量，遇個別標的日線滯後時自動切換備用歷史源無縫補齊，並自動攔截拆合股或異常跳空錯價。</td></tr><tr><td><strong>券商對帳與 TWR 帳本層</strong></td><td>透過券商只讀 API 雙節點重試同步多幣別現金、持倉及真實開盤成交均價；以基金 <strong>單位淨值法（Unit NAV / TWR）</strong> 自動剔除出入金干擾，確保回撤風控零誤判。</td></tr><tr><td><strong>月度體檢與主題演化層</strong></td><td>每月首個交易日自動審計最大回撤紅線、24 個月滾動 Alpha、止損頻率與成分 ETF 流動性；並透過半年期長尺雷達監控時代主題槽之結構性汰弱留強。</td></tr><tr><td><strong>分流推播與權限隔離層</strong></td><td>私聊端接收完整個人實盤指令與資產報表；公開群組僅接收去敏版策略訊號與百分比配置，嚴格隔離個人資產私隱與操作權限。</td></tr></tbody></table></div><hr/><h2 id="二策略設計哲學與六大核心機制">二、策略設計哲學與六大核心機制</h2><h3 id="21-13-檔跨資產低相關交易宇宙10-檔宏觀支柱-3-格演化主題槽">2.1 13 檔跨資產低相關交易宇宙（10 檔宏觀支柱 ＋ 3 格演化主題槽）</h3><p>為兼顧進攻爆發力與跨週期分散性，交易池嚴格鎖定 <strong>13 檔高流動性 ETF</strong>，並區分為「10 檔永久宏觀支柱」與「3 格可演化時代主題槽」：</p><div class="table-wrap"><table><thead><tr><th>資產籃定位</th><th>ETF 代號</th><th>資產屬性</th><th>策略結構角色</th></tr></thead><tbody><tr><td><strong>科技進攻籃（4 檔）</strong></td><td><code>XLK</code>, <code>SOXX</code>, <code>SOXL</code>, <code>CIBR</code></td><td>科技大型股、半導體、槓桿半導體、網絡安全</td><td>作為 Theme RS 進攻端基準，捕捉科技主升浪之核心 Alpha</td></tr><tr><td><strong>防禦避險籃（3 檔）</strong></td><td><code>IEF</code>, <code>GLD</code>, <code>SGOV</code></td><td>中期美債、實物黃金、極短天期國庫券</td><td>作為 Theme RS 防禦端基準；以中債取代長債避開加息久期崩盤</td></tr><tr><td><strong>永久宏觀與衛星（3 檔）</strong></td><td><code>XOP</code>, <code>UUP</code>, <code>SLV</code></td><td>油氣開採、強美元指數、高波白銀衛星</td><td>提供通脹能源、強美元避險及貴金屬衛星增強；衛星設有獨立硬上限隔離風險</td></tr><tr><td><strong>演化時代主題槽（3 格）</strong></td><td><code>ITA</code>, <code>PAVE</code>, <code>EEM</code> <em>(預設)</em></td><td>航太國防、美國基建、新興市場（可定期評核演化）</td><td>保留結構化 1 換 1 汰弱留強能力，隨宏觀時代切換納入更強主流板塊</td></tr></tbody></table></div><h3 id="22-六大核心機制一覽">2.2 六大核心機制一覽</h3><ol><li><strong>Theme RS 選池狀態機（雙向遲滯緩衝）</strong>：對比科技進攻籃與防禦避險籃之中短期相對強弱，並引入對稱遲滯區間（Hysteresis Band），消除 0 軸震盪期間反覆切換候選池所產生的無謂換手與摩擦損耗。</li><li><strong>多週期橫截面百分位複合評分</strong>：結合短、中、長多組動能週期與趨勢加速度因子，於當前候選池內進行平均秩百分位標準化排名，避免極端單週期暴漲暴跌主導決策。</li><li><strong>雙重絕對動能濾網（Trend Qualification）</strong>：入選標的必須同時通過短期與中長期正向絕對動能檢定；當全池均無合格標的時，主動轉為純現金防守（不強行持倉）。</li><li><strong>鎖倉紀律 ＋ 前段自適應波動率止損 ＋ 冷卻隔離</strong>：新進持倉設有固定最短持有鎖倉期以對抗短期雜訊洗盤；進場初期採用基於個股近期實現波動率（Realized Volatility）的動態止損線，自動為低波資產收緊保護、為高波資產預留呼吸空間；觸發止損後強制進入冷卻期，防止連續接刀。</li><li><strong>不疊乘由上而下風控 ＋ 雙衛星硬上限</strong>：當帳戶真實單位淨值回撤觸及深度警戒線，或標的價格顯著過度延伸偏離中期均線時，自動啟動曝險減碼乘數（取最嚴格者，不重複疊乘）；同時對高波動槓桿及貴金屬衛星施加嚴格單檔權重硬上限，削去之部位 100% 留作現金緩衝。</li><li><strong>非對稱條件式再平衡</strong>：僅當持倉標的集合變動、觸發止損、風控狀態切換、或實際權重偏離目標超過容忍區間時才發動交易，大幅節省實盤滑點與交易手續費。</li></ol><hr/><h2 id="三六階段量化決策管線由原始行情到目標配置">三、六階段量化決策管線（由原始行情到目標配置）</h2><p>本策略每日美股收市後依序執行以下六階段無前視（Zero Look-Ahead）運算管線：</p><pre><code>[階段 1] 復權行情對齊與 Theme RS 狀態判定
+   ├── 統一以調整後收市價計算多週期動能回報，以未復權價進行均線與股數換算
+   └── 依「科技進攻籃 vs 防禦避險籃」相對強弱與遲滯區間，鎖定今日為 WEAK（僅防禦籃）或 NON-WEAK（全 13 檔）
+        │
+[階段 2] 候選池橫截面因子與百分位計分
+   ├── 提取多週期綜合基準動能（Base）、動能加速度（Acc）與長週期趨勢信號（TSMOM）
+   └── 於當時候選池內轉化為 [0, 1] 平均秩百分位，加權合成最終綜合評分 Score
+        │
+[階段 3] 絕對動能過濾與集中度權重分配
+   ├── 篩除未通過雙重正向動能或處於冷卻期之標的
+   └── 依前兩名分數差距與市場強弱門檻，動態決定「單持 #1（100%）」或「按得分比例雙持前 2 名」
+        │
+[階段 4] 持倉鎖倉約束與初期波動率自適應止損
+   ├── 檢查剛進場持倉是否觸及「20 日實現波動率倍數止損線」，觸發即強制離場並冷卻
+   └── 未滿鎖倉期且未止損者保留入場鎖定權重，剩餘空間按比例補配予前段合格標的
+        │
+[階段 5] 組合級風控降檔與衛星硬上限封頂
+   ├── 檢查真實 TWR 單位淨值回撤與個股均線延伸度，觸發時套用降檔保護係數
+   └── 對高波動衛星標的施加單檔硬上限，超額權重全部轉為策略現金儲備
+        │
+[階段 6] 偏離門檻判定與整數股取整執行
+   └── 僅當滿足再平衡觸發條件時，按向下取整計算 T+1 開盤目標股數與剩餘現金</code></pre><div class="alert alert-note"><div class="alert-title">說明</div><div>核心參數（包含各動能週期長度、因子加權係數、遲滯區間寬度、波動率止損乘數上下界、鎖倉／冷卻天數、均線延伸門檻及偏離容忍度）均經過跨時期穩健性高原驗證並封裝於私有實盤引擎內，本公開手冊不作數值披露。</div></div><hr/><h2 id="四歷史實證與策略演進對比20172026">四、歷史實證與策略演進對比（2017–2026）</h2><h3 id="41-策略演進績效對比100000-初始本金t1-開盤成交5bps-單邊摩擦">4.1 策略演進績效對比（$100,000 初始本金，T+1 開盤成交，5bps 單邊摩擦）</h3><div class="table-wrap"><table><thead><tr><th>階段／方案</th><th>6Y 年化 (2020–26)</th><th>6Y 期末淨值</th><th>6Y Sharpe</th><th>6Y Calmar</th><th>6Y MDD</th><th>6Y MOC</th><th>6Y 10bp</th><th>9Y 年化 (2017–26)</th><th>9Y MDD</th><th>年換手</th></tr></thead><tbody><tr><td><strong>原策略 V0（12 檔）</strong></td><td>+12.00%</td><td>$197,699</td><td>0.66</td><td>0.56</td><td>−21.34%</td><td>+13.73%</td><td>+7.30%</td><td>+7.98%</td><td>−25.43%</td><td>34.5x</td></tr><tr><td><strong>V1 去摩擦版</strong></td><td>+16.73%</td><td>—</td><td>0.86</td><td>0.90</td><td>−18.53%</td><td>+19.99%</td><td>+12.56%</td><td>+11.23%</td><td>−20.25%</td><td>32.8x</td></tr><tr><td><strong>V1+ 動能鬆綁（原池）</strong></td><td>+22.37%</td><td>—</td><td>1.07</td><td>1.14</td><td>−19.69%</td><td>+26.66%</td><td>+18.67%</td><td>+14.47%</td><td>−24.21%</td><td>32.6x</td></tr><tr><td><strong>方案 A（12E：IEF+UUP）</strong></td><td>+24.66%</td><td>$376,566</td><td>1.18</td><td>1.62</td><td><strong>−15.19%</strong></td><td>+28.25%</td><td>+20.87%</td><td>+17.13%</td><td>−21.08%</td><td>31.0x</td></tr><tr><td><strong>C-Lite V2.1（保守衛星上限）</strong></td><td>+30.37%</td><td>$493,032</td><td>1.38</td><td>1.90</td><td>−15.97%</td><td>+31.67%</td><td>+26.52%</td><td>+23.79%</td><td>−18.06%</td><td>29.6x</td></tr><tr><td><strong>C-Lite V2.2+（動態止損＋偏離優化）</strong></td><td><strong>+31.42%</strong></td><td><strong>$517,400</strong></td><td><strong>1.41</strong></td><td><strong>1.80</strong></td><td>−17.48%</td><td><strong>+31.74%</strong></td><td><strong>+27.55%</strong></td><td><strong>+24.02%</strong></td><td><strong>−17.48%</strong></td><td><strong>28.5x</strong></td></tr><tr><td><strong>C-Lite（進取衛星上限）</strong></td><td>+31.01%</td><td>$507,711</td><td>1.40</td><td>1.93</td><td>−16.08%</td><td>+32.50%</td><td>+27.13%</td><td>+24.20%</td><td>−18.06%</td><td>29.7x</td></tr><tr><td><em>基準：SPY 長揸</em></td><td><em>+14.04%</em></td><td><em>$220,377</em></td><td><em>0.87</em></td><td><em>0.57</em></td><td><em>−24.50%</em></td><td><em>+14.04%</em></td><td><em>—</em></td><td><em>+14.35%</em></td><td><em>−33.72%</em></td><td><em>0.0x</em></td></tr><tr><td><em>基準：QQQ 長揸</em></td><td><em>+15.09%</em></td><td><em>$232,856</em></td><td><em>0.73</em></td><td><em>0.43</em></td><td><em>−35.12%</em></td><td><em>+15.09%</em></td><td><em>—</em></td><td><em>+18.81%</em></td><td><em>−35.12%</em></td><td><em>0.0x</em></td></tr></tbody></table></div><div class="alert alert-tip"><div class="alert-title">提示</div><div><strong>動態波動率止損的跨基準驗證</strong>：除了令 C-Lite 6Y 年化提升至 <code>+31.42%</code>（10bp 壓力測試仍達 <code>+27.55%</code>、9Y MDD 收窄至 <code>−17.48%</code>），更將鄰近週期抗過擬合測試（<code>NB6Y</code>）由 <code>+11.22%</code> 顯著提升至 <strong><code>+13.88%</code></strong>；在不含白銀衛星的方案 A（12E）上同樣全面改善（6Y <code>+24.66% → +25.85%</code>、9Y MDD <code>−21.08% → −17.85%</code>），確認屬真正的結構性改進。</div></div><h3 id="42-歷年日曆回報對比20172026t1-open-5bps">4.2 歷年日曆回報對比（2017–2026，T+1 Open 5bps）</h3><div class="table-wrap"><table><thead><tr><th>年份</th><th>宏觀市場特徵</th><th><strong>C-Lite（標準）</strong></th><th><strong>C-Lite（進取）</strong></th><th>方案 A (12E)</th><th>原策略 V0</th><th>SPY</th><th>QQQ</th><th>SLV 長揸</th></tr></thead><tbody><tr><td><strong>2017</strong></td><td>9 月起低波慢牛</td><td>+8.98%</td><td>+8.88%</td><td>+8.36%</td><td>+5.74%</td><td>+9.18%</td><td>+7.78%</td><td>−5.0%</td></tr><tr><td><strong>2018</strong></td><td>貿易戰高波震盪熊</td><td><strong>−6.48%</strong></td><td><strong>−6.47%</strong></td><td>−7.47%</td><td>−19.56%</td><td>−4.57%</td><td>−0.13%</td><td>−9.0%</td></tr><tr><td><strong>2019</strong></td><td>聯儲局轉鴿復甦</td><td><strong>+30.78%</strong></td><td>+30.66%</td><td>+23.57%</td><td>+14.60%</td><td>+31.22%</td><td>+38.96%</td><td>+15.0%</td></tr><tr><td><strong>2020</strong></td><td>疫情熔斷與大放水</td><td>+13.52%</td><td><strong>+13.75%</strong></td><td>−3.90%</td><td>+10.90%</td><td>+18.33%</td><td>+48.41%</td><td>+47.0%</td></tr><tr><td><strong>2021</strong></td><td>通脹初起科技牛</td><td>+24.86%</td><td><strong>+25.04%</strong></td><td>+23.60%</td><td>+5.46%</td><td>+28.73%</td><td>+27.42%</td><td>−12.0%</td></tr><tr><td><strong>2022</strong></td><td>激進加息股債雙殺</td><td><strong>+7.92%</strong></td><td>+7.85%</td><td>+4.03%</td><td>+5.74%</td><td><strong>−18.18%</strong></td><td><strong>−32.58%</strong></td><td>+2.0%</td></tr><tr><td><strong>2023</strong></td><td>AI 半導體主升浪</td><td>+32.89%</td><td><strong>+33.37%</strong></td><td>+23.07%</td><td>+12.78%</td><td>+26.18%</td><td>+54.86%</td><td>−1.0%</td></tr><tr><td><strong>2024</strong></td><td>窄幅慢牛輪動市</td><td>+8.38%</td><td>+8.18%</td><td>+10.12%</td><td>+3.88%</td><td>+24.89%</td><td>+25.58%</td><td>+21.0%</td></tr><tr><td><strong>2025</strong></td><td>貴金屬與科技雙牛</td><td>+58.16%</td><td><strong>+60.08%</strong></td><td>+47.31%</td><td>+30.53%</td><td>+17.72%</td><td>+20.77%</td><td>+145.0%</td></tr><tr><td><strong>2026</strong></td><td>至 12 月初白銀崩盤</td><td>+54.74%</td><td><strong>+57.11%</strong></td><td>+41.01%</td><td>+10.27%</td><td>+9.24%</td><td>+9.79%</td><td><strong>−36.0%</strong></td></tr></tbody></table></div><h3 id="43-13-檔-etf-獨立盈虧歸因c-lite-標準版100000-本金">4.3 13 檔 ETF 獨立盈虧歸因（C-Lite 標準版，$100,000 本金）</h3><div class="table-wrap"><table><thead><tr><th>ETF</th><th>角色</th><th>6Y 持倉日 / 平均權重</th><th>6Y 進場 / 止損</th><th>6Y 淨損益</th><th>9Y 持倉日 / 平均權重</th><th>9Y 淨損益</th></tr></thead><tbody><tr><td><strong><code>SOXL</code></strong></td><td>科技 3x 衛星</td><td>421 日 / 5.54%</td><td>46 / 2</td><td><strong>+$132,887</strong></td><td>661 日 / 5.66%</td><td><strong>+$211,552</strong></td></tr><tr><td><strong><code>GLD</code></strong></td><td>防禦黃金</td><td>346 日 / 18.28%</td><td>35 / 0</td><td><strong>+$66,929</strong></td><td>522 日 / 17.15%</td><td><strong>+$94,242</strong></td></tr><tr><td><strong><code>SLV</code></strong></td><td>貴金屬衛星</td><td>116 日 / <strong>1.92%</strong></td><td>19 / 0</td><td><strong>+$45,388</strong></td><td>181 日 / <strong>1.95%</strong></td><td><strong>+$66,429</strong></td></tr><tr><td><strong><code>SOXX</code></strong></td><td>科技半導體</td><td>260 日 / 8.45%</td><td>44 / 4</td><td>+$42,390</td><td>443 日 / 9.42%</td><td>+$71,526</td></tr><tr><td><strong><code>XOP</code></strong></td><td>能源油氣</td><td>141 日 / 4.98%</td><td>22 / 4</td><td>+$37,700</td><td>199 日 / 4.54%</td><td>+$58,912</td></tr><tr><td><strong><code>ITA</code></strong></td><td>航太國防</td><td>109 日 / 3.58%</td><td>19 / 1</td><td>+$27,743</td><td>169 日 / 3.55%</td><td>+$44,374</td></tr><tr><td><strong><code>CIBR</code></strong></td><td>科技網安</td><td>169 日 / 5.76%</td><td>29 / 3</td><td>+$25,107</td><td>269 日 / 6.13%</td><td>+$29,974</td></tr><tr><td><strong><code>XLK</code></strong></td><td>科技大型股</td><td>110 日 / 3.56%</td><td>20 / 0</td><td>+$12,286</td><td>256 日 / 5.44%</td><td>+$27,357</td></tr><tr><td><strong><code>PAVE</code></strong></td><td>美國基建</td><td>126 日 / 4.31%</td><td>22 / 0</td><td>+$7,448</td><td>161 日 / 3.56%</td><td>+$13,811</td></tr><tr><td><strong><code>SGOV</code></strong></td><td>防禦極短債</td><td>400 日 / 23.29%</td><td>35 / 0</td><td>+$2,715</td><td>531 日 / 19.81%</td><td>+$3,095</td></tr><tr><td><strong><code>UUP</code></strong></td><td>強美元避險</td><td>32 日 / 1.13%</td><td>6 / 1</td><td>+$2,342</td><td>57 日 / 1.34%</td><td>+$2,941</td></tr><tr><td><strong><code>EEM</code></strong></td><td>新興市場</td><td>20 日 / 0.69%</td><td>4 / 0</td><td>+$412</td><td>37 日 / 0.82%</td><td>+$1,848</td></tr><tr><td><strong><code>IEF</code></strong></td><td>防禦中債</td><td>82 日 / 3.34%</td><td>16 / 0</td><td>−$10,314</td><td>222 日 / 6.11%</td><td>−$7,418</td></tr></tbody></table></div><div class="alert alert-note"><div class="alert-title">說明</div><div><strong>點解唔盲目擴容至 20～36 檔大股票池？</strong> 經 40 次隨機抽樣擴容實驗證明，盲目擴至 20 檔會令 6Y 年化中位數倒跌至 <code>+17.4%</code>（MDD 惡化至 <code>−26.4%</code>）；表面亮麗之特定 20 檔在換成收市執行時暴跌 10% 且留一法 MDD 爆至 <code>−35%</code>，屬典型過擬合陷阱。13 檔精選跨資產低相關池先係此集中輪動框架嘅最佳解。</div></div><hr/><h2 id="五防過擬合審計與實盤合理預期">五、防過擬合審計與實盤合理預期</h2><h3 id="51-六維度穩健性與壓力測試結論">5.1 六維度穩健性與壓力測試結論</h3><div class="table-wrap"><table><thead><tr><th>測試項目</th><th>C-Lite 實測表現</th><th>審計結論</th></tr></thead><tbody><tr><td><strong>10 個不同起步日偏移</strong></td><td>T+1 <code>+26.99%～+30.57%</code>（均 <code>+29.58%</code>）；MOC <code>+28.39%～+32.04%</code></td><td>無起步日撞彩，MOC &gt; T+1 訊號健康</td></tr><tr><td><strong>RS 遲滯緩衝參數高原</strong></td><td>6Y 全段穩守 <code>+23.86%～+30.37%</code>；MDD 全段 <code>−15.97%～−18.68%</code></td><td>寬廣高原，非孤立尖峰</td></tr><tr><td><strong>高交易摩擦壓力（5 → 25bps）</strong></td><td>10bp 6Y <code>+26.52%</code>（9Y <code>+19.93%</code>）；20bp 6Y 仍有 <code>+19.19%</code></td><td>成本安全邊際極厚</td></tr><tr><td><strong>多重測試扣減夏普率（DSR, N=250）</strong></td><td>6Y / 9Y 均達 <strong><code>98.8% ～ 98.9%</code></strong>（<code>t = 3.58～3.83</code>）</td><td>跨過嚴格多重檢驗 <code>t &gt; 3.0</code> 門檻</td></tr><tr><td><strong>三段獨立時期衛星排名（30 選 1）</strong></td><td>17–21 <strong>#1/30</strong>、22–24 <strong>#2/30</strong>、25–26 <strong>#1/30</strong></td><td>跨時期一致勝出，並非只靠單一牛市</td></tr><tr><td><strong>動能週期鄰域偏移測試</strong></td><td>6Y 由 <code>+30.4%</code> 回落至 <code>+21%～+24%</code></td><td><strong>誠實揭露</strong>：約 8%～10% 屬固定週期路徑紅利，故以嚴格單檔上限隔離尾部風險</td></tr></tbody></table></div><h3 id="52-未來-35-年實盤合理預期扣除過擬合水份計入實盤滑點">5.2 未來 3～5 年實盤合理預期（扣除過擬合水份＋計入實盤滑點）</h3><div class="table-wrap"><table><thead><tr><th>評估指標</th><th><strong>實盤預期區間</strong></th><th>備註</th></tr></thead><tbody><tr><td><strong>長期年化回報中樞</strong></td><td><strong><code>16% ～ 21%</code></strong></td><td>趨勢強年可 <code>+30%+</code>，窄幅慢牛或震盪年預 <code>−7%～+8%</code></td></tr><tr><td><strong>預期年化波動率</strong></td><td><code>19% ～ 21%</code></td><td>與科技大盤接近，但下行受防禦池與現金緩衝保護</td></tr><tr><td><strong>預期實盤 Sharpe</strong></td><td><strong><code>0.85 ～ 1.05</code></strong></td><td>明顯高於長揸標普 500</td></tr><tr><td><strong>常態最大回撤（每 2–3 年）</strong></td><td><strong><code>−16% ～ −22%</code></strong></td><td>觸及深度回撤紅線自動啟動總曝險減碼</td></tr><tr><td><strong>極端黑天鵝心理準備回撤</strong></td><td><strong><code>−28% 左右</code></strong></td><td>衛星倉位設有硬上限封頂，單一標的隔夜閃崩傷口受嚴格隔離</td></tr></tbody></table></div><hr/><h2 id="六實盤執行紀律與風控鐵律">六、實盤執行紀律與風控鐵律</h2><ul><li><strong>標準執行順序</strong>：遇到調倉訊號時，嚴格遵循 <strong>「先賣後買」</strong>，先釋放現金再買入新標的，全程零孖展。</li><li><strong>開盤流動性保護</strong>：美股開盤後待 1–2 分鐘點差收窄再以貼近市價限價單執行，若遇大幅跳空高開則按目標權重比例重新取整，避免買爆單檔風險上限。</li><li><strong>唔做盤中主觀止損</strong>：所有止損一律以正式收市確認、次日開盤離場，避免盤中急插針洗盤。</li><li><strong>唔提前打破鎖倉期</strong>：除進場初期觸發自適應波動率止損外，未滿鎖倉期一律不換倉。</li><li><strong>現金留白唔手癢</strong>：無合格標的或風控／硬上限削走留低嘅現金，係系統主動風控緩衝，絕不自行補倉去其他股票。</li><li><strong>單一年度跑輸大盤唔亂改參數</strong>：窄幅慢牛輪動年（如 2024）落後大盤屬動能策略正常特性。</li></ul><hr/><h2 id="七自動化對帳容錯與紅線監控體系">七、自動化對帳、容錯與紅線監控體系</h2><ol><li><strong>三層出入金／換匯自動校準（Unit NAV / TWR）</strong>：自動偵測多幣別現金變動與出入金紀錄，以基金單位淨值追蹤真實策略表現，確保任何存提款或換匯均不會誤觸回撤減碼。</li><li><strong>雙源行情與結單滯後防呆</strong>：主行情源異常時自動切換備用源補齊，並自動比對券商結單日期與美股最新收市日，防止因結算時間差誤用舊倉位落單。</li><li><strong>月度 8.3 停機紅線自動體檢</strong>：每月首個交易日自動審計真實單位淨值最大回撤、24 個月滾動 Alpha、近期止損頻率及全池 ETF 20 日均成交額流動性。</li><li><strong>X1 半年主題槽演化雷達</strong>：每半年於固定窗口期以長週期風險調整回報、回撤控制、低相關性及高流動性四重關卡篩選候選替代 ETF，只對「3 格時代主題槽」做紀律性 1 換 1 升級，永久保護 10 檔宏觀支柱。</li></ol>
+  </main>
+</div>
+</body>
+</html>
